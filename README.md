@@ -1,4 +1,6 @@
-# Appium + Cucumber Android Test Framework
+# appium_poc_sonata
+
+## Appium + Cucumber Android Test Framework
 
 A Java 17, Maven, Appium, and Cucumber BDD framework using Page Objects, external JSON test data, scenario screenshots, retry handling, and a thread-local driver.
 
