@@ -1,0 +1,108 @@
+name: Android mobile tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile framework
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Compile test code
+        run: mvn --batch-mode --no-transfer-progress -DskipTests test-compile
+
+  android-e2e:
+    name: Android emulator end-to-end tests
+    needs: compile
+    if: ${{ vars.RUN_ANDROID_E2E == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Download TUI app artifact
+        env:
+          TUI_APK_URL: ${{ secrets.TUI_APK_URL }}
+          TUI_APK_AUTH_HEADER: ${{ secrets.TUI_APK_AUTH_HEADER }}
+        run: |
+          if [[ -z "$TUI_APK_URL" ]]; then
+            echo "Configure the TUI_APK_URL Actions secret with a direct APK download URL." >&2
+            exit 1
+          fi
+          if [[ -n "$TUI_APK_AUTH_HEADER" ]]; then
+            curl --fail --location --silent --show-error \
+              --header "$TUI_APK_AUTH_HEADER" "$TUI_APK_URL" \
+              --output TUIChallengeApp.apk
+          else
+            curl --fail --location --silent --show-error \
+              "$TUI_APK_URL" --output TUIChallengeApp.apk
+          fi
+          if ! unzip -t TUIChallengeApp.apk >/dev/null \
+              || ! unzip -l TUIChallengeApp.apk | grep -q 'AndroidManifest.xml'; then
+            echo "The configured URL did not return an Android APK." >&2
+            exit 1
+          fi
+
+      - name: Run Appium tests on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APPIUM_DEVICE_NAME: GitHub Android Emulator
+          APPIUM_UDID: emulator-5554
+          APPIUM_APP: TUIChallengeApp.apk
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            npm install --global appium@4.1.0
+            appium driver install uiautomator2@10.8.2
+            npm install --prefix "$HOME/.appium" --save-exact appium@4.1.0
+            appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
+            APPIUM_PID=$!
+            trap 'kill "$APPIUM_PID" 2>/dev/null || true' EXIT
+            for attempt in $(seq 1 60); do
+              if curl --fail --silent http://127.0.0.1:4723/status >/dev/null; then
+                break
+              fi
+              sleep 2
+            done
+            curl --fail --silent http://127.0.0.1:4723/status >/dev/null
+            mvn --batch-mode --no-transfer-progress clean test \
+              2>&1 | tee evidence/test-execution.log
+
+      - name: Upload reports, screenshots, and Appium log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-evidence
+          path: |
+            evidence/
+            target/surefire-reports/
+            appium.log
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,105 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------< com.example.mobile:appium-cucumber-framework >------------
+[INFO] Building Appium Cucumber Mobile Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ appium-cucumber-framework ---
+[INFO] Deleting ./target
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ appium-cucumber-framework ---
+[INFO] skip non existing resourceDirectory ./src/main/resources
+[INFO]
+[INFO] --- compiler:3.14.1:compile (default-compile) @ appium-cucumber-framework ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ appium-cucumber-framework ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ appium-cucumber-framework ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 17] to target/test-classes
+[WARNING] ./src/test/java/com/example/mobile/runner/TestRunner.java:[25,33] io.cucumber.testng.AbstractTestNGCucumberTests in io.cucumber.testng has been deprecated and marked for removal
+[WARNING] ./src/test/java/com/example/mobile/runner/TestRunner.java:[15,2] io.cucumber.testng.CucumberOptions in io.cucumber.testng has been deprecated and marked for removal
+[INFO] ./src/test/java/com/example/mobile/pages/LoginPage.java: ./src/test/java/com/example/mobile/pages/LoginPage.java uses or overrides a deprecated API.
+[INFO] ./src/test/java/com/example/mobile/pages/LoginPage.java: Recompile with -Xlint:deprecation for details.
+[INFO]
+[INFO] --- surefire:3.6.1:test (default-test) @ appium-cucumber-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] TestNG is present. Adding per default org.junit.support:testng-engine:1.1.0
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.mobile.runner.TestRunner
+
+@android @release @smoke @validation
+Scenario: Require all login details                           # src/test/resources/features/tui-challenge.feature:6
+  ✔ Given the TUI challenge login screen is displayed         # com.example.mobile.steps.TuiChallengeSteps.theTuiChallengeLoginScreenIsDisplayed()
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='login_form_submit_button' or contains(@resource-id,':id/login_form_submit_button')]
+  ✔ When I submit the login form without entering any details # com.example.mobile.steps.TuiChallengeSteps.iSubmitTheLoginFormWithoutEnteringAnyDetails()
+  ✔ Then all required login fields show validation errors     # com.example.mobile.steps.TuiChallengeSteps.allRequiredLoginFieldsShowValidationErrors()
+        Embedding Require-all-login-details.png [image/png 59526 bytes]
+[TestNG-PoolService-1] INFO com.example.mobile.support.ScenarioHooks - Saved scenario evidence to ./evidence/screenshots/Require-all-login-details.png
+
+@android @release @validation @date-picker
+Scenario: Keep date of birth required when its picker is cancelled                # src/test/resources/features/tui-challenge.feature:12
+  ✔ Given the TUI challenge login screen is displayed                             # com.example.mobile.steps.TuiChallengeSteps.theTuiChallengeLoginScreenIsDisplayed()
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_field_calendar_icon' or contains(@resource-id,':id/date_of_birth_field_calendar_icon')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_dialog_cancel_button' or contains(@resource-id,':id/date_of_birth_dialog_cancel_button')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='login_form_submit_button' or contains(@resource-id,':id/login_form_submit_button')]
+  ✔ When I enter credentials but cancel date-of-birth selection before submitting # com.example.mobile.steps.TuiChallengeSteps.iEnterCredentialsButCancelDateOfBirthSelectionBeforeSubmitting()
+  ✔ Then only the missing date of birth is reported                               # com.example.mobile.steps.TuiChallengeSteps.onlyTheMissingDateOfBirthIsReported()
+        Embedding Keep-date-of-birth-required-when-its-picker-is-cancelled.png [image/png 56160 bytes]
+[TestNG-PoolService-1] INFO com.example.mobile.support.ScenarioHooks - Saved scenario evidence to ./evidence/screenshots/Keep-date-of-birth-required-when-its-picker-is-cancelled.png
+
+@android @release @smoke @login @results
+Scenario: Log in and show mixed search results                     # src/test/resources/features/tui-challenge.feature:18
+  ✔ Given the TUI challenge login screen is displayed              # com.example.mobile.steps.TuiChallengeSteps.theTuiChallengeLoginScreenIsDisplayed()
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_field_calendar_icon' or contains(@resource-id,':id/date_of_birth_field_calendar_icon')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap AppiumBy.androidUIAutomator: new UiSelector().textContains("Today")
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_dialog_confirm_button' or contains(@resource-id,':id/date_of_birth_dialog_confirm_button')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='login_form_submit_button' or contains(@resource-id,':id/login_form_submit_button')]
+  ✔ When I log in with the configured challenge profile            # com.example.mobile.steps.TuiChallengeSteps.iLogInWithTheConfiguredChallengeProfile()
+  ✔ Then the all-results screen shows both configured result types # com.example.mobile.steps.TuiChallengeSteps.theAllResultsScreenShowsBothConfiguredResultTypes()
+        Embedding Log-in-and-show-mixed-search-results.png [image/png 88644 bytes]
+[TestNG-PoolService-1] INFO com.example.mobile.support.ScenarioHooks - Saved scenario evidence to ./evidence/screenshots/Log-in-and-show-mixed-search-results.png
+
+@android @release @smoke @hotels
+Scenario: Filter search results to hotels              # src/test/resources/features/tui-challenge.feature:24
+  ✔ Given the TUI challenge login screen is displayed  # com.example.mobile.steps.TuiChallengeSteps.theTuiChallengeLoginScreenIsDisplayed()
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_field_calendar_icon' or contains(@resource-id,':id/date_of_birth_field_calendar_icon')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap AppiumBy.androidUIAutomator: new UiSelector().textContains("Today")
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_dialog_confirm_button' or contains(@resource-id,':id/date_of_birth_dialog_confirm_button')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='login_form_submit_button' or contains(@resource-id,':id/login_form_submit_button')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.SearchResultsPage - Tap By.xpath: //*[@resource-id='top_app_bar_hotels_tab' or contains(@resource-id,':id/top_app_bar_hotels_tab')]
+  ✔ When I open the Hotels results tab                 # com.example.mobile.steps.TuiChallengeSteps.iOpenTheHotelsResultsTab()
+  ✔ Then hotel results are shown without holiday cards # com.example.mobile.steps.TuiChallengeSteps.hotelResultsAreShownWithoutHolidayCards()
+        Embedding Filter-search-results-to-hotels.png [image/png 89373 bytes]
+[TestNG-PoolService-1] INFO com.example.mobile.support.ScenarioHooks - Saved scenario evidence to ./evidence/screenshots/Filter-search-results-to-hotels.png
+
+@android @release @smoke @holidays
+Scenario: Filter search results to holidays            # src/test/resources/features/tui-challenge.feature:30
+  ✔ Given the TUI challenge login screen is displayed  # com.example.mobile.steps.TuiChallengeSteps.theTuiChallengeLoginScreenIsDisplayed()
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_field_calendar_icon' or contains(@resource-id,':id/date_of_birth_field_calendar_icon')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap AppiumBy.androidUIAutomator: new UiSelector().textContains("Today")
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='date_of_birth_dialog_confirm_button' or contains(@resource-id,':id/date_of_birth_dialog_confirm_button')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.LoginPage - Tap By.xpath: //*[@resource-id='login_form_submit_button' or contains(@resource-id,':id/login_form_submit_button')]
+[TestNG-PoolService-1] INFO com.example.mobile.pages.SearchResultsPage - Tap By.xpath: //*[@resource-id='top_app_bar_holidays_tab' or contains(@resource-id,':id/top_app_bar_holidays_tab')]
+  ✔ When I open the Holidays results tab               # com.example.mobile.steps.TuiChallengeSteps.iOpenTheHolidaysResultsTab()
+  ✔ Then holiday results are shown without hotel cards # com.example.mobile.steps.TuiChallengeSteps.holidayResultsAreShownWithoutHotelCards()
+        Embedding Filter-search-results-to-holidays.png [image/png 86826 bytes]
+[TestNG-PoolService-1] INFO com.example.mobile.support.ScenarioHooks - Saved scenario evidence to ./evidence/screenshots/Filter-search-results-to-holidays.png
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 202.2 s -- in com.example.mobile.runner.TestRunner
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:30 min
+[INFO] Finished at: 2026-12-14T11:18:31+05:30
+[INFO] ------------------------------------------------------------------------

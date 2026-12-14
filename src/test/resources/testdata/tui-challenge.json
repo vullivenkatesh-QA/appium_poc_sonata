@@ -1,0 +1,19 @@
+{
+  "login": {
+    "username": "challenge-user",
+    "password": "challenge-pass"
+  },
+  "expected": {
+    "loginTitle": "Log in",
+    "requiredFieldError": "Required",
+    "allTab": "All",
+    "hotelsTab": "Hotels",
+    "holidaysTab": "Holidays"
+  },
+  "results": {
+    "allHotelsFirst": "Hotel: H10 London Waterloo",
+    "allHolidaysFirst": "Holiday: Riu Madeira",
+    "hotelFirst": "H10 London Waterloo",
+    "holidayFirst": "Riu Madeira"
+  }
+}
